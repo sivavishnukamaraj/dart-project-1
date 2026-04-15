@@ -1,0 +1,82 @@
+import 'dart:io';
+
+void main() {
+  Map<String, double> products = {
+    "1": 70000,
+    "2": 60000,
+    "3": 50000,
+    "4": 20000,
+    "5": 1000,
+    "6": 3000,
+    "7": 500,
+  };
+
+  Map<String, String> names = {
+    "1": "iPhone 14",
+    "2": "Samsung S23",
+    "3": "OnePlus 11",
+    "4": "Redmi Note 12",
+    "5": "Charger",
+    "6": "Earbuds",
+    "7": "Mobile Cover",
+  };
+
+  List<Map<String, dynamic>> cart = [];
+  double total = 0;
+
+  print("📱 Mobile Shop Billing");
+
+  stdout.write("Enter Customer Name: ");
+  String name = stdin.readLineSync() ?? "Guest";
+
+  while (true) {
+    print("\nSelect Product:");
+    names.forEach((key, value) {
+      print("$key. $value - ₹${products[key]}");
+    });
+
+    stdout.write("Enter choice (0 to finish): ");
+    String choice = stdin.readLineSync() ?? "";
+
+    if (choice == "0") break;
+
+    if (!products.containsKey(choice)) {
+      print("❌ Invalid choice");
+      continue;
+    }
+
+    stdout.write("Enter quantity: ");
+    int qty = int.tryParse(stdin.readLineSync() ?? "0") ?? 0;
+
+    if (qty <= 0) {
+      print("❌ Invalid quantity");
+      continue;
+    }
+
+    double price = products[choice]!;
+    String itemName = names[choice]!;
+
+    cart.add({"name": itemName, "qty": qty, "price": price});
+    total += price * qty;
+
+    print("✅ Added to cart");
+  }
+
+  double discount = total > 50000 ? total * 0.10 : 0;
+  double afterDiscount = total - discount;
+  double gst = afterDiscount * 0.18;
+  double finalAmount = afterDiscount + gst;
+
+  print("\n========= BILL =========");
+  print("Customer: $name\n");
+
+  for (var item in cart) {
+    double itemTotal = item["qty"] * item["price"];
+    print("${item["name"]} x ${item["qty"]} = ₹$itemTotal");
+  }
+
+  print("\nSubtotal: ₹$total");
+  print("Discount: ₹$discount");
+  print("GST (18%): ₹$gst");
+  print("Final Amount: ₹$finalAmount");
+}
